@@ -1,0 +1,36 @@
+/* Estilo geral para botões em diálogos */
+.dialog-pane .button {
+    -fx-background-color: #1976D2; /* Um azul mais escuro e sólido */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px; /* Aumentar um pouco a fonte para dar mais destaque */
+    -fx-padding: 8px 15px; /* Mais preenchimento para deixar o botão maior */
+    -fx-background-radius: 5px; /* Cantos levemente arredondados */
+}
+
+/* Efeito ao passar o mouse sobre o botão OK */
+.dialog-pane .button:hover {
+    -fx-background-color: #2196F3; /* Azul um pouco mais claro no hover */
+}
+
+/* Opcional: Estilo para o painel principal do alerta (fundo, bordas) */
+.dialog-pane {
+    -fx-background-color: #f0f0f0; /* Um cinza claro para o fundo */
+    -fx-border-color: #ccc;
+    -fx-border-width: 1px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+/* Opcional: Estilo para o conteúdo do alerta (texto da mensagem) */
+.dialog-pane .content {
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333; /* Cor de texto mais escura */
+}
+
+/* Opcional: Estilo para o título do alerta (se você usar headerText) */
+.dialog-pane .header-panel {
+    -fx-background-color: #e0e0e0;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
