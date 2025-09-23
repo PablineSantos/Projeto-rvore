@@ -61,14 +61,18 @@ public class analiseController {
             //todasAsPalavras.clear();
 
             List<String> palavrasFiltradas = ProcessadorTexto.processar(caminho);
-            todasAsPalavras.addAll(palavrasFiltradas);
+            //todasAsPalavras.addAll(palavrasFiltradas);
 
             // Tempo Lista
-            long tempoInicioLista = System.nanoTime();
-            Collections.sort(todasAsPalavras); // Ordena a lista principal
-            long tempoFimLista = System.nanoTime();
-            // Converte de nanosegundos para milissegundos para exibição
-            long duracaoListaMs = (tempoFimLista - tempoInicioLista) / 1_000_000;
+            long tempoInicioLista = System.currentTimeMillis();
+            for(String i : palavrasFiltradas){
+                if(Lista.buscaBinaria(todasAsPalavras, i) != -1) continue;
+
+                todasAsPalavras.add(i);
+                Collections.sort(todasAsPalavras); // Ordena a lista principal
+
+            }
+            long duracaoListaMs = System.currentTimeMillis() - tempoInicioLista;
 
             Long tComp = 0L;
             // Tempo arvore
@@ -89,8 +93,8 @@ public class analiseController {
             Long avltf = System.currentTimeMillis() - avlt;
 
             String relatorioParaExibir = Lista.obterListaOrdenadaComoString(todasAsPalavras);
-            lblresultado.setText("Duração"+duracaoListaMs);
-            lblresultado.setText(relatorioParaExibir);
+            //lblresultado.setText("Duração"+duracaoListaMs);
+            lblresultado.setText("Tempo para ordenação: " + duracaoListaMs + "\n" + relatorioParaExibir);
 
             // fulText += ProcessadorTexto.ler(caminho);
 
@@ -117,8 +121,8 @@ public class analiseController {
     @FXML
     protected void onLimparButtonClick() {
         enderecoArquivo.clear();lblTexto.setText("");
-        Tree t = new Tree();
-        Tree avl = new Tree();
+        t = new Tree();
+        avl = new Tree();
         fulText = "";
         lblArvore.setText("");
         lblArvoreAVL.setText("");
@@ -167,7 +171,9 @@ public class analiseController {
     long avltf = System.currentTimeMillis() - avlt;
 
     // Atualiza a lista ordenada
+    Long start = System.currentTimeMillis();
     String relatorioParaExibir = Lista.obterListaOrdenadaComoString(todasAsPalavras);
+    lblresultado.setText("Duração"+(System.currentTimeMillis()-start));
     lblresultado.setText(relatorioParaExibir);
 
     // Atualiza visualização das árvores

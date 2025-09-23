@@ -35,14 +35,11 @@ public class Lista {
         construtorDeString.append("Quantidade de Palavras Analisadas: " + palavrasFiltradas.size());
 
         
-        long tempoInicioLista = System.nanoTime();
+        long tempoInicioLista = System.currentTimeMillis();
         Collections.sort(palavrasFiltradas);
-        long tempoFimLista = System.nanoTime();
-        long duracaoListaNs = tempoFimLista - tempoInicioLista;
-        double duracaoListaMs = duracaoListaNs / 1_000_000.0; // converte para milissegundos
-        System.out.println("Tempo de inserção (ms): " + duracaoListaMs);
+        long duracaoListaNs = System.currentTimeMillis() - tempoInicioLista;
 
-        construtorDeString.append("\n\nTempo de inserção, (em milisegundos): " + duracaoListaMs);
+        //construtorDeString.append("\n\nTempo de inserção, (em milisegundos): " + duracaoListaNs);
 
        
         construtorDeString.append("\n\n--- Lista de Palavras Ordenadas ---\n\n");
@@ -87,5 +84,24 @@ public class Lista {
             }
         }
         return listaDePalavras;
+    }
+
+    public int binarySearch(List<String> a, String b) {
+        int low = 0;
+        int high = a.size() - 1;
+    
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int cmp = a.get(mid).compareTo(b);
+    
+            if (cmp == 0) {
+                return mid; // found
+            } else if (cmp < 0) {
+                low = mid + 1; // b is bigger → search right
+            } else {
+                high = mid - 1; // b is smaller → search left
+            }
+        }
+        return -1; // not found
     }
 }
